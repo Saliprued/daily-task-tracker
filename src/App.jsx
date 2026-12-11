@@ -8,6 +8,7 @@ export default function App() {
   const [days, setDays] = useState([]);
   const [loading, setLoading] = useState(true);
   const [openFormDayId, setOpenFormDayId] = useState(null);
+  const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
   const [loadError, setLoadError] = useState("");
 
@@ -26,6 +27,7 @@ export default function App() {
       return true;
     } catch (error) {
       setError(error.message);
+      setSuccess("");
       return false;
     }
   }
@@ -97,6 +99,7 @@ export default function App() {
         {loading && <p>Loading...</p>}
 
         {error && <p className="form-error" role="alert">{error}</p>}
+        {success && <p role="status">{success}</p>}
 
         {loadError && (
           <div role="alert">
@@ -149,7 +152,10 @@ export default function App() {
                        taskDetails,
                    );
 
-                    if (saved) setOpenFormDayId(null);
+                    if (saved) {
+                      setSuccess("Task added successfully.");
+                      setOpenFormDayId(null);
+                    }
                     return saved;
                    }}
                   />

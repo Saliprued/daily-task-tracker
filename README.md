@@ -18,8 +18,8 @@ A weekly planner built with React, Vite, and FastAPI. You can plan up to seven d
 
 Install:
 
+- Node.js 22.12 or later with npm, as required by Vite version and Docker desktop.
 - Python 3.10 or later (the backend was developed using Python 3.14).
-- Node.js 20.19 or later with npm, as required by Vite version.
 - A browser and two separate terminals. VS Code (Optional code editor)
 - Postman for manual API testing
 
@@ -29,7 +29,17 @@ Install:
 3. Extract the ZIP file.
 4. In VS Code, select **File → Open Folder** and open the extracted folder.
 
-### 2. Start the FastAPI backend
+### 2. Start the backend
+Choose one way to start the API.
+
+### Option A Docker
+Open Docker Desktop. In the VS Code terminal, run:
+
+```powershell
+docker compose up -d --build
+docker compose ps
+```
+### Option B Python
 
 In VS Code, select **Terminal → New Terminal**. From the project folder, run:
 
@@ -37,12 +47,12 @@ In VS Code, select **Terminal → New Terminal**. From the project folder, run:
 cd backend
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install fastapi uvicorn
-.\.venv\Scripts\python.exe -m uvicorn main:app --reload --port 8001
+.\.venv\Scripts\python.exe -m uvicorn main:app --reload --port 8081
 ```
 
 Keep this terminal open. API documentation: http://127.0.0.1:8001/docs
 
-### 3. Start the React frontend
+### Start the React frontend
 
 Open a second terminal in VS Code. Make sure it is in the project folder, where `package.json` is located. Then run:
 
@@ -50,11 +60,7 @@ Install dependencies:
 
 ```bash
 npm.cmd install
-```
-
-Start the development server:
-
-```bash
+$env:VITE_API_URL = "http://127.0.0.1:8081"
 npm.cmd run dev
 ```
 
@@ -67,10 +73,10 @@ Open the local URL printed by Vite, usually `http://localhost:5173`.Keep both te
 - **POST `/days`** adds the next available day, up to seven days. it is not needs request body.
 - **DELETE`/days/{day_id}`**  Deletes the selected day and all its tasks. 
 - **POST `/days/{day_id}/tasks`**  Adds a task to the selected day. Json sends `title`, `minutes`, `topic`, and `priority`. 
-- **PATCH `/days/{day_id}/tasks{task_id}`** Updates only a filed to change such as a task's minutes or completion status. 
-- **DELETE `/days/{day_id}/tasks{task_id}`** Deletes the selected task from its day.
+- **PATCH `/days/{day_id}/tasks/{task_id}`** Updates only a filed to change such as a task's minutes or completion status. 
+- **DELETE `/days/{day_id}/tasks/{task_id}`** Deletes the selected task from its day.
 
-The backend stores data in memory. Refreshing the browser keeps your changes while FastAPI is running. Restarting FastAPI resets the planner.
+The planner stores days and tasks in SQLite. Docker Compose keeps the database in the planner-data volume. When I recreate the API container, the planner loads my saved tasks from the same database.
 
 ## Backend tests
 

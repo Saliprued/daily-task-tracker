@@ -16,3 +16,11 @@ test("rejects invalid minutes", () => {
     assert.equal(isValidTask("Practice React", "Study", minutes), false);
   }
 });
+
+test("accepts a title and topic with extra spaces around the words", () => {
+  assert.equal(isValidTask("  Review notes  ", "  Study  ", 15), true);
+});
+
+test("rejects minutes entered with a unit, only numbers", () => {
+  assert.equal(isValidTask("Review notes", "Study", "30 minutes"), false);
+});
