@@ -50,7 +50,7 @@ py -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn main:app --reload --port 8081
 ```
 
-Keep this terminal open. API documentation: http://127.0.0.1:8001/docs
+Keep this terminal open. API documentation: http://127.0.0.1:8081/docs
 
 ### Start the React frontend
 
