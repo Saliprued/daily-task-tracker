@@ -80,12 +80,26 @@ The planner stores days and tasks in SQLite. Docker Compose keeps the database i
 
 ## Backend tests
 
-From the `backend` folder, use the same virtual environment you created during setup:
+Choose the option you used to start the backend.
+
+**Option 1: Docker**
+
+With the API container running, open a terminal in the project folder where `compose.yaml` is located and run:
+
+```powershell
+docker compose exec api python -m pytest backend -v
+```
+
+**Option 2: Python on Windows**
+
+From the `backend` folder, use the virtual environment you created during setup:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install pytest httpx
 .\.venv\Scripts\python.exe -m pytest -v
 ```
+
+
 ## Frontend tests and production build
 Open a separate PowerShell terminal in the frontend folder, where `package.json` is located.
 
