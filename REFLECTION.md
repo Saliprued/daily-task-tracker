@@ -4,7 +4,7 @@ I created this tool to help me organize my main daily tasks for the week. I used
 
 ## Request journey
 
-When I add a task, React collects the form values and sends them as JSON to FastAPI through a POST request. The backend validates the data, adds the task, and returns the updated days. React then uses setDays to update the screen. When the application opens, useEffect sends a GET request to /days to load the planner.
+When I add a task, React collects the form values and sends them as JSON to FastAPI through a POST request. The backend validates the data, saves the task in SQLite, and returns the updated list of days. React then uses setDays to update the screen. When the application opens, useEffect sends a GET request to /days to load the planner.
 
 ## Props versus state
 
@@ -22,4 +22,4 @@ In App.jsx, saveChange called setError, but the error state was missing. This co
 
 ## Refresh versus backend restart
 
-Refreshing the browser resets React state and sends GET /days again. The tasks appear again because they are still stored in the running backend. Restarting the backend resets the data stored in Python memory, so added tasks disappear.
+When I refresh the browser, React sends GET /days and loads my saved tasks. To test what happens after a restart, I created a task called “Review Python” and marked it as complete. I ran docker compose down and docker compose up -d, then refreshed the page. The task was still there and still marked as complete because Docker kept the SQLite database in the planner-data volume.
