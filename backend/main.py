@@ -1,9 +1,18 @@
+import sqlite3
+from fastapi.responses import JSONResponse
 from schema import TaskCreate, TaskUpdate
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 
 app = FastAPI()
+
+@app.exception_handler(sqlite3.OperationalError)
+async def handle_database_error(request, exc):
+    return JSONResponse(
+        status_code=503,
+        content={"detail": "The planner database is unavailable. Please try again."},
+    )
 
 app.add_middleware(
     CORSMiddleware,
@@ -67,7 +76,7 @@ def add_task(day_id: int, data: TaskCreate):
 
 
 @app.patch("/days/{day_id}/tasks/{task_id}")
-def update_task(day_id: int, task_id: str, data: TaskUpdate):
+def update_task(day_id: int, task_id: int, data: TaskUpdate):
     day = find_day(day_id)
 
     for task in day["tasks"]:
@@ -79,7 +88,7 @@ def update_task(day_id: int, task_id: str, data: TaskUpdate):
 
 
 @app.delete("/days/{day_id}/tasks/{task_id}")
-def delete_task(day_id: int, task_id: str):
+def delete_task(day_id: int, task_id: int):
     day = find_day(day_id)
 
     for task in day["tasks"]:
