@@ -84,3 +84,57 @@ def create_days():
                 return planner(db)
 
         raise ValueError("The week is full")
+
+def create_task(day_id, title, topic, minutes, priority):
+    with transaction(write=True) as db:
+        day = db.execute(
+            "SELECT id FROM days WHERE id = ?",
+            (day_id,),
+        ).fetchone()
+
+        if day is None:
+            raise ValueError("Day not found")
+
+        db.execute(
+            """
+            INSERT INTO tasks (day_id, title, topic, minutes, priority)
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (day_id, title, topic, minutes, priority),
+        )
+
+        return planner(db)
+
+def delete_day(day_id):
+    with transaction(write=True) as db:
+        result = db.execute("DELETE FROM days WHERE id = ?", (day_id,))
+        if result.rowcount == 0:
+            raise ValueError("Day not found")
+        return planner(db)
+
+def update_task(day_id, task_id, minutes, completed):
+    with transaction(write=True) as db:
+        result = db.execute(
+            """
+            UPDATE tasks
+            SET minutes = COALESCE(?, minutes),
+                completed = COALESCE(?, completed)
+            WHERE day_id = ? AND id = ?
+            """,
+            (minutes, completed, day_id, task_id),
+        )
+        if result.rowcount == 0:
+            raise ValueError("Task not found")
+        return planner(db)
+
+def delete_task(day_id, task_id):
+    with transaction(write=True) as db:
+        result = db.execute(
+            "DELETE FROM tasks WHERE day_id = ? AND id = ?",
+            (day_id, task_id),
+        )
+        if result.rowcount == 0:
+            raise ValueError("Task not found")
+        return planner(db)
+
+
